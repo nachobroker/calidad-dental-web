@@ -21,6 +21,39 @@ const s=$('busca');if(s&&window.INDICE){const li=$('lista'),todo=li.innerHTML,no
  const ver=()=>{const q=nor(s.value.trim());if(!q&&!cat){li.innerHTML=todo;$('cuenta').textContent='';return}const l=INDICE.filter(b=>(!cat||b.c===cat)&&(!q||b.x.includes(q)));li.textContent='';const p=document.createElement('p');p.style.marginBottom='12px';p.textContent=l.length?l.length+(l.length===1?' artículo':' artículos'):'No hay artículos con «'+s.value.trim()+'». Prueba con otra palabra o pregúntanos por teléfono.';li.append(p);$('cuenta').textContent=p.textContent;
   if(l.length)li.insertAdjacentHTML('beforeend','<ul class="arc">'+l.map(b=>`<li><a href="${raiz}${b.u}"><time datetime="${b.d}">${b.f}</time><b>${b.t}</b><span>${b.c}</span></a></li>`).join('')+'</ul>')};
  s.value='';s.oninput=ver;document.querySelector('.fil').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;cat=b.dataset.c;document.querySelectorAll('.fil [data-c]').forEach(x=>x.setAttribute('aria-pressed',x===b));ver()}}
+/* cookies y vídeos. Nada se carga ni se guarda sin permiso.
+   ANALITICA vacía: no hay analítica ni ventana al entrar. Con un identificador de Google Analytics (G-...), la ventana aparece sola
+   y no se carga nada hasta aceptar. Antes de rellenarla hay que actualizar politica-de-cookies.txt y politica-de-privacidad.txt. */
+const ANALITICA='';
+{const K='cd-cookies',MESES=6,cad=f=>{const d=new Date(f);d.setMonth(d.getMonth()+MESES);return d};let P={};
+ /* P: v (vídeos) y a (analítica), cada uno {s: sí o no, f: fecha} */
+ const guarda=()=>{try{Object.keys(P).length?localStorage.setItem(K,JSON.stringify(P)):localStorage.removeItem(K)}catch(e){}};
+ try{const t=localStorage.getItem(K);if(t){let o={};try{o=JSON.parse(t)||{}}catch(e){}
+  for(const k of ANALITICA?['v','a']:['v']){const x=o[k];if(x&&typeof x.f==='number'&&x.f<=Date.now()&&cad(x.f)>Date.now()&&(x.s===1||k==='a'&&x.s===0))P[k]={s:x.s,f:x.f}}
+  if(JSON.stringify(P)!==t)guarda()}}catch(e){}
+ const si=k=>P[k]?.s===1,pon=(k,s)=>{if(s===si(k)&&P[k])return;if(!s&&k==='v')delete P.v;else P[k]={s:+s,f:Date.now()};guarda()};
+ /* vídeos */
+ const V=[...document.querySelectorAll('.vid')].map(e=>({e,c:e.querySelector('.vi'),h:[...e.querySelector('.vi').children]}));
+ const abre=(x,ya)=>{if(x.e.classList.contains('on'))return;const f=document.createElement('iframe');f.title='Vídeo de YouTube: '+x.e.dataset.t;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';if(!ya)f.loading='lazy';
+  f.src='https://www.youtube-nocookie.com/embed/'+x.e.dataset.vid+'?rel=0'+(ya?'&autoplay=1':'');x.c.replaceChildren(f);x.e.classList.add('on');if(ya){f.tabIndex=0;f.focus()}};
+ const cierra=x=>{if(!x.e.classList.contains('on'))return;x.c.replaceChildren(...x.h);x.e.classList.remove('on');x.e.querySelector('input').checked=false};
+ V.forEach(x=>x.e.querySelector('button').onclick=()=>{const r=x.e.querySelector('input').checked;abre(x,1);if(r){pon('v',true);V.forEach(y=>abre(y))}});
+ if(si('v'))V.forEach(x=>abre(x));
+ /* analítica */
+ const mide=()=>{if(!ANALITICA)return;window['ga-disable-'+ANALITICA]=!si('a');
+  if(si('a')){if(window.gtag)return;window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',ANALITICA);const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(ANALITICA);document.head.append(s)}
+  else document.cookie.split(';').forEach(c=>{const n=c.split('=')[0].trim();if(!/^_ga/.test(n))return;const h=location.hostname.split('.');for(let i=0;i<h.length;i++)document.cookie=n+'=;path=/;max-age=0;domain='+h.slice(i).join('.');document.cookie=n+'=;path=/;max-age=0'})};
+ /* panel */
+ const pol=document.querySelector('.pie .lg a[href*="politica-de-cookies"]').getAttribute('href');let av,d;
+ const quita=()=>{if(av){av.remove();av=null;document.body.style.paddingBottom=''}};
+ const aplica=(v,a)=>{pon('v',v);if(ANALITICA){pon('a',a);quita()}mide();V.forEach(x=>v?abre(x):cierra(x))};
+ const panel=()=>{if(!d){d=document.createElement('dialog');d.className='ck';d.setAttribute('aria-labelledby','ckt');document.body.append(d);d.onclick=e=>{const b=e.target.closest('button');if(!b)return;const q=n=>d.querySelector(`[name=${n}]`)?.checked||false;if(b.value==='si')aplica(q('v'),q('a'));if(b.value==='no')aplica(false,false);d.close()}}
+  const fe=k=>new Intl.DateTimeFormat('es-ES',{day:'numeric',month:'long',year:'numeric'}).format(cad(P[k].f)),algo=si('v')||si('a')||V.some(x=>x.e.classList.contains('on'));
+  d.innerHTML=`<h2 id="ckt" tabindex="-1" autofocus>Configurar cookies</h2><p>Elige qué permites. Puedes cambiarlo cuando quieras. <a href="${pol}">Política de cookies</a>.</p><label><input type="checkbox" name="v"${si('v')?' checked':''}> Vídeos de YouTube</label><p>${si('v')?`Permitidos hasta el ${fe('v')}.`:'Sin permiso guardado. Cada vídeo te pregunta antes de cargarse.'}</p>${ANALITICA?`<label><input type="checkbox" name="a"${si('a')?' checked':''}> Analítica de Google</label><p>${si('a')?`Permitida hasta el ${fe('a')}.`:'Sin permiso. No se carga.'}</p>`:''}<div class="ac"><button type="button" class="btn" value="si">Guardar</button>${algo||ANALITICA?`<button type="button" class="btn" value="no">${algo?'Retirar permiso':'Rechazar'}</button>`:''}<button type="button" class="btn v" value="x">Cerrar</button></div>`;d.showModal()};
+ document.querySelector('.pie .cfg').onclick=panel;
+ /* ventana al entrar: solo con analítica y sin elección guardada */
+ if(ANALITICA){mide();if(!P.a){av=document.createElement('section');av.className='avc';av.setAttribute('aria-label','Aviso de cookies');av.innerHTML=`<div class="g"><p>¿Nos dejas contar las visitas? Usaríamos cookies de Google Analytics para saber qué páginas se leen. Si no quieres, la web funciona igual. <a href="${pol}">Política de cookies</a>.</p><div class="ac"><button type="button" class="btn" value="si">Aceptar</button><button type="button" class="btn" value="no">Rechazar</button><button type="button" class="btn v" value="c">Configurar</button></div></div>`;
+  document.body.prepend(av);document.body.style.paddingBottom=av.offsetHeight+'px';av.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.value==='c')return panel();pon('a',b.value==='si');quita();mide()}}}}
 /* espejo de la portada */
 if($('visor')){const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches,D=[...document.querySelectorAll('#boca a.d')].map(a=>{const[n,...t]=a.getAttribute('aria-label').split(': ');return{x:+a.dataset.x,n,t:t.join(': '),q:a.dataset.q,h:a.getAttribute('href')}});
 function lupa(){const vz=$('visor'),b=$('boca'),l=$('lup'),d=$('den'),a=$('aro'),m=$('aum');let W,H,ix,iy,x,y,vx=0,vy=0,tx,ty,R,z=1.02,zt=1.02,sel=2,vivo=1,uso=0,pan=0,ult=-1,ant=0,pri=1;
