@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   xmlns:dc="http://purl.org/dc/elements/1.1/"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   width="100mm"
+   height="100mm"
+   viewBox="0 0 100 100"
+   version="1.1"
+   id="svg8"
+   inkscape:version="0.92.3 (2405546, 2018-03-11)"
+   sodipodi:docname="Logo simple.svg"
+   inkscape:export-filename="D:\Google Drive\utilities\Centros Calidad Dental\Imagen corporativa\Logo simple.png"
+   inkscape:export-xdpi="300"
+   inkscape:export-ydpi="300">
+  <defs
+     id="defs2" />
+  <sodipodi:namedview
+     id="base"
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1.0"
+     inkscape:pageopacity="0.0"
+     inkscape:pageshadow="2"
+     inkscape:zoom="0.70000001"
+     inkscape:cx="250.60539"
+     inkscape:cy="307.09827"
+     inkscape:document-units="mm"
+     inkscape:current-layer="layer1"
+     showgrid="false"
+     inkscape:window-width="1920"
+     inkscape:window-height="1001"
+     inkscape:window-x="-9"
+     inkscape:window-y="-9"
+     inkscape:window-maximized="1" />
+  <metadata
+     id="metadata5">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type
+           rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+        <dc:title></dc:title>
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(0,-197)">
+    <g
+       transform="matrix(2.6873032,0,0,2.6873032,48.742545,199.97757)"
+       id="g1524">
+      <g
+         transform="matrix(0.36411674,0,0,-0.36411674,5.9340184,26.715847)"
+         id="g915-2">
+        <path
+           id="path917-7"
+           d="m 0,0 c -37.035,-10.281 -48.648,15.045 -51.875,22.13 8.424,-4.96 22.849,-8.233 39.24,-8.233 12.779,0 23.783,3.265 31.676,7.787 C 18.532,12.09 10.615,2.941 0,0 m 30.012,31.606 c 0,0.412 -0.334,0.748 -0.748,0.748 -0.163,0 -0.315,-0.057 -0.439,-0.148 v 0.002 c -1.974,-1.5 -4.315,-2.892 -6.98,-4.154 -4.31,15.314 -17.164,28.07 -33.872,31.643 -5.276,1.126 -10.47,1.238 -15.387,0.468 -10.592,-1.312 -18.797,-8.21 -19.462,-16.6 h 0.015 v -0.002 c -0.134,-1.821 0.949,-3.384 2.425,-3.487 1.359,-0.096 2.537,0.987 2.822,2.593 l 0.022,0.083 c 0.316,1.956 2.157,4.318 4.881,6.313 l -0.005,0.005 c 7.406,5.289 16.798,7.403 26.5,5.096 13.555,-3.231 23.949,-14.252 28.144,-27.784 -9.301,-3.58 -21.512,-5.756 -34.895,-5.756 -14.256,0 -27.182,2.464 -36.679,6.467 -1,3.65 -1.857,7.694 -4.09,10.86 -1.852,2.636 -3.756,4.166 -5.555,4.559 -0.199,0.056 -0.403,0.097 -0.619,0.097 -1.187,0 -2.142,-0.829 -2.187,-2.006 0,0 -0.048,-0.805 0.034,-1.293 0.186,-1.341 0.585,-3.374 2.031,-6.075 -0.022,0.019 0.252,-0.419 0.23,-0.4 1.586,-2.907 4.19,-5.424 8.049,-8.186 0.322,-1.125 0.514,-1.842 0.514,-1.842 2.471,-6.651 2.943,-8.017 7.842,-15.149 9.153,-13.326 34.658,-24.122 54.527,-13.185 10.92,6.006 16.036,16.396 15.517,28.589 0.002,0.301 -0.002,0.606 -0.011,0.913 3.162,2.257 5.612,4.712 7.217,7.168 v 10e-4 c 0.097,0.129 0.159,0.285 0.159,0.462"
+           inkscape:connector-curvature="0"
+           style="fill:#0069cc" />
+      </g>
+      <g
+         transform="matrix(0.352778,0,0,-0.352778,15.9933,13.1511)"
+         id="g919-4">
+        <path
+           id="path921-1"
+           d="M 0,0 C 2.794,-1.408 4.415,-4.154 5.07,-7.14 5.589,-9.5 9.199,-8.499 8.682,-6.144 7.834,-2.286 5.485,1.422 1.892,3.233 -0.259,4.317 -2.156,1.087 0,0"
+           inkscape:connector-curvature="0"
+           style="fill:#0069cc" />
+      </g>
+    </g>
+  </g>
+</svg>
